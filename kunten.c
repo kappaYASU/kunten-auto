@@ -4712,20 +4712,22 @@ int     assign_kan_index( unsigned char* kun_ori )
         hogo_rev = ori_hogo_rev;
     }
     write_kuten_error(haku_kuten_error());
+    error_jun = check_kunjun();
+    if(error_jun > 0){
     if(chofuku_n > 1) {
         if(!errors){
 //            printf("Sentence: %s\n",kun_ori); 
-            error_jun = check_kunjun();
             if(read_verbose() > 0){
                 printf("Is the order of kanji-reading possible from the point of assignment of kaeriten? \n'0' is OK, '1' is impossible. In this case %d \n", error_jun);
             }
             debug_ret = 0;
-            while(error_jun != 0 && debug_ret < 2){
-                printf("Error %d\n", error_jun);
+            while(error_jun != 0 && debug_ret < error_jun){
+                printf("Kunjun Error %d\n", error_jun);
                 error_flag = erronious_point_in_kunjun();
                 if(!error_flag){
-                    debug_ret++;
-                    continue;
+                    wc_print(読み方の順が理論的にあり得ない順となっています\n読み方がおかしいと思われます\n);
+                    printf("読み方の順が理論的にあり得ない順となっています。\n読み方がおかしいと思われます\n");
+                    break;
                 }
                 swap = swap_pair_return();
                 if(read_verbose() > 0){
@@ -4740,12 +4742,17 @@ int     assign_kan_index( unsigned char* kun_ori )
                 wd_print(swap->pre);
                 wc_print(番を逆にします\n);
                 printf("読み方の順が理論的にあり得ない順となっています。\n");
- //               printf("このままでは、返点が打てないので、漢字%sの%d番と%d番を逆にします。\n",kan_index[swap->post]->oya, swap->post, swap->pre);
+                printf("このままでは、返点が打てないので、漢字%sの%d番と%d番を逆にします。\n",kan_index[swap->post]->oya, swap->post, swap->pre);
                 swap_kan_index(swap->post, swap->pre);
                 error_jun = check_kunjun();
                 debug_ret++;
             }
         }
+    }
+    }
+    else{
+        wc_print(読み方の順が理論的にあり得ない順となっています\n読み方がおかしいと思われます\n);
+        printf("読み方の順が理論的にあり得ない順となっています。\n読み方がおかしいと思われます\n");
     }
     penalty = penalty_count();
     if(penalty < 0)
