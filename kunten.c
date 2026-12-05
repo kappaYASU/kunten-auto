@@ -4749,10 +4749,10 @@ int     assign_kan_index( unsigned char* kun_ori )
             }
         }
     }
-    }
     else{
         wc_print(読み方の順が理論的にあり得ない順となっています\n読み方がおかしいと思われます\n);
         printf("読み方の順が理論的にあり得ない順となっています。\n読み方がおかしいと思われます\n");
+    }
     }
     penalty = penalty_count();
     if(penalty < 0)
